@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Image Translate Options</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; max-width: 520px; margin: 24px auto; padding: 0 16px; }
+      label { display: block; margin-top: 16px; font-weight: 600; }
+      input, textarea { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 6px 8px; font: inherit; }
+      small { display: block; margin-top: 4px; color: #666; font-weight: normal; }
+      button { margin-top: 20px; padding: 6px 16px; font: inherit; }
+      #status { margin-left: 12px; }
+      #status.error { color: #b00020; }
+    </style>
+  </head>
+  <body>
+    <h1>Image Translate</h1>
+    <form id="form">
+      <label for="visionApiKey">
+        Google Cloud Vision API key
+        <small>Used for OCR. Enable the Cloud Vision API on your Google Cloud project.</small>
+      </label>
+      <input id="visionApiKey" type="password" autocomplete="off" spellcheck="false" />
+
+      <label for="claudeApiKey">
+        Claude API key
+        <small>Used for translation. Create one at console.anthropic.com.</small>
+      </label>
+      <input id="claudeApiKey" type="password" autocomplete="off" spellcheck="false" />
+
+      <label for="claudeModel">
+        Claude model
+        <small>claude-haiku-5-5 is the cheapest and fastest. Use claude-sonnet-5-5 for higher quality.</small>
+      </label>
+      <input id="claudeModel" type="text" autocomplete="off" spellcheck="false" />
+
+      <label for="targetLanguage">Target language</label>
+      <input id="targetLanguage" type="text" list="languages" autocomplete="off" />
+      <datalist id="languages">
+        <option value="English"></option>
+        <option value="Spanish"></option>
+        <option value="French"></option>
+        <option value="German"></option>
+        <option value="Japanese"></option>
+        <option value="Korean"></option>
+        <option value="Chinese (Simplified)"></option>
+      </datalist>
+
+      <label for="contextHints">
+        Context hints
+        <small>
+          Names, terms and background for the translator. One per line, e.g.
+          "東京 = Tokyo" or "These are pages from a cooking manga."
+        </small>
+      </label>
+      <textarea id="contextHints" rows="14" spellcheck="false"></textarea>
+
+      <br />
+      <button type="submit">Save</button>
+      <span id="status" role="status"></span>
+    </form>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

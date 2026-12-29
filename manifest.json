@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Image Translate",
+  "version": "0.3.1",
+  "description": "Translate text inside images in place using Google Cloud Vision and Claude.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "image-translate@jiantzo.dev",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["websiteContent"]
+      }
+    }
+  },
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["src/background/background.js"],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/target.js", "src/content/overlay.js", "src/content/content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Auto-translate images on this site",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
+}
